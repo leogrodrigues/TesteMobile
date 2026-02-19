@@ -1,0 +1,5 @@
+email,password,type
+test@webdriver.io,12345678,valid
+invalid-email,12345678,invalid_email
+test@webdriver.io,123,short_password
+newuser@webdriver.io,12345678,new_user

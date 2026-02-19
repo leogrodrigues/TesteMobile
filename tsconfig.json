@@ -1,0 +1,40 @@
+{
+    "compilerOptions": {
+        "moduleResolution": "node",
+        "module": "CommonJS",
+        "target": "es2020",
+        "lib": [
+            "es2020",
+            "dom"
+        ],
+        "types": [
+            "node",
+            "@wdio/globals/types",
+            "expect-webdriverio",
+            "@wdio/mocha-framework",
+            "@wdio/appium-service"
+        ],
+        "allowJs": true,
+        "checkJs": false,
+        "skipLibCheck": true,
+        "noEmit": true,
+        "resolveJsonModule": true,
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "strict": false,
+        "noUnusedLocals": false,
+        "noUnusedParameters": false,
+        "noFallthroughCasesInSwitch": true
+    },
+    "include": [
+        "test/**/*.js",
+        "wdio.conf.js",
+        "wdio.*.conf.js"
+    ],
+    "exclude": [
+        "node_modules",
+        "dist",
+        "allure-results",
+        "allure-report"
+    ]
+}

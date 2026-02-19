@@ -1,0 +1,65 @@
+stages:
+  - setup
+  - test
+  - report
+
+variables:
+  ANDROID_COMPILE_SDK: "33"
+  ANDROID_BUILD_TOOLS: "33.0.0"
+  ANDROID_SDK_TOOLS: "9477386"
+
+before_script:
+  - apt-get update -qq && apt-get install -y -qq git curl unzip openjdk-11-jdk
+  - export JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64"
+  - curl -sL https://deb.nodesource.com/setup_18.x | bash -
+  - apt-get install -y nodejs
+
+setup:
+  stage: setup
+  script:
+    - npm install
+    - npm install -g appium
+    - appium driver install uiautomator2
+  artifacts:
+    paths:
+      - node_modules/
+    expire_in: 1 hour
+
+test:android:
+  stage: test
+  script:
+    - npm run test:android
+  artifacts:
+    when: always
+    paths:
+      - allure-results/
+      - screenshots/
+    expire_in: 1 week
+  only:
+    - main
+    - develop
+
+test:browserstack:
+  stage: test
+  script:
+    - npm run test:browserstack:android
+  artifacts:
+    when: always
+    paths:
+      - allure-results/
+      - screenshots/
+    expire_in: 1 week
+  only:
+    - main
+
+generate_report:
+  stage: report
+  script:
+    - npm run report:generate
+  artifacts:
+    paths:
+      - allure-report/
+    expire_in: 1 week
+  dependencies:
+    - test:android
+    - test:browserstack

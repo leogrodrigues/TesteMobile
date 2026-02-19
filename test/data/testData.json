@@ -1,0 +1,27 @@
+{
+    "users": {
+      "validUser": {
+        "email": "test@webdriver.io",
+        "password": "12345678"
+      },
+      "invalidEmailUser": {
+        "email": "usuario",
+        "password": "12345678"
+      },
+      "shortPasswordUser": {
+        "email": "test@webdriver.io",
+        "password": "123"
+      },
+      "newUser": {
+        "email": "newuser@webdriver.io",
+        "password": "12345678"
+      }
+    },
+    "forms": {
+      "textInputs": [
+        "Teste WebDriverIO",
+        "Automation Test",
+        "Mobile Testing"
+      ]
+    }
+  }
